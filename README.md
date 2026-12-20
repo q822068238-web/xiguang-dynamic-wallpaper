@@ -52,11 +52,36 @@
 
 ## 安装
 
-前往 [Releases](../../releases) 下载最新版本的 `xiguang-wallpaper-*-setup.msi`，双击安装即可。
+前往 [Releases](../../releases) 下载对应平台的安装包。**所有平台的安装包与源码都放在同一个 Release 页面**。
 
-- 系统要求：Windows 10 / 11
+| 平台 | 文件 | 说明 |
+| --- | --- | --- |
+| 🪟 Windows | `xiguang-wallpaper-1.4-setup.msi` | 安装即用，适用于 Windows 10 / 11 |
+| 🤖 Android | `xiguang-wallpaper-android-1.0.apk` | 适用于 Android 9+，需支持动态壁纸与 OpenGL ES 2.0 |
+
 - 首次运行会显示 24 小时体验倒计时，结束后仍可免费使用。
 - 升级前请先在任务栏托盘退出旧版本；保留原始安装包即可，无需卸载。
+
+## 其他平台与源码
+
+除了 Windows 安装包，本仓库还提供其他平台的可运行版本与本地构建源码，均在 [Releases](../../releases) 页面下载：
+
+| 文件 | 平台 | 用途 |
+| --- | --- | --- |
+| `xiguang-wallpaper-android-1.0.apk` | Android | 1.0 版安装包，直接安装使用（Android 9+） |
+| `android-guide.txt` | Android | 安卓使用说明与开发者构建步骤 |
+| `xiguang-android-source.zip` | Android | Android 源码，需自行用 JDK 17 + Android SDK 36 构建 |
+| `xiguang-macos-build.zip` | macOS | Mac 本地构建源码（Swift），需自行编译 |
+| `xiguang-ios-xcode-project.zip` | iOS | iPhone Xcode 工程（Swift），需自行签名编译 |
+
+> 说明：Android / macOS / iOS 三个包提供的是**源码或本地构建工程**，不包含预编译的签名安装包，需要你在本机按包内「先读我」文档自行构建。源码包不含签名密钥，构建脚本会在本机首次运行时生成独立密钥。
+
+### Android 使用要点
+
+- 安装 APK 后打开汐光，点击内置示例选「设置动态壁纸」，在系统页面确认即可。
+- 更换壁纸可选本地视频、GIF 或含内嵌 MP4 的动态照片；无法解码时请先转成 H.264 的 MP4。
+- 离开桌面自动暂停；最近使用只记录 12 项引用，移除记录不会删除原文件。
+- 详细步骤与构建方法见 Release 附件中的 `android-guide.txt`。
 
 ## 许可与第三方组件
 
